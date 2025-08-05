@@ -1,0 +1,28 @@
+<head th:replace="~{components/head :: head}"></head>
+
+<body>
+
+  <!-- Navbar -->
+  <div th:replace="~{components/navbar :: navbar}"></div>
+
+  <div class="container d-flex flex-column align-items-center" style="text-align: center; padding: 60px 20px; margin-top: 120px;">
+    <h2 class="fw-bold mb-4">
+      <span th:text="${username}">사용자</span> 님의 회원가입을<br />진심으로 축하합니다!🙂
+    </h2>
+    <p class="text-secondary" style="line-height: 1.8; max-width: 1200px; margin: 10px auto 30px;">
+      회원님의 비밀번호는 안전한 암호화 코드로 저장되었습니다.<br />
+      아이디, 비밀번호 분실 시에는 회원가입 시 입력하신 이메일 주소를 이용하여 찾을 수 있습니다.<br />
+      회원 탈퇴는 언제든지 가능하며 일정기간이 지난 후, 회원님의 정보는 삭제되고 있습니다.<br />
+      감사합니다.
+    </p>
+
+    <a th:href="@{/index}" 
+       class="btn btn-primary btn-lg fw-bold"
+       style="border-radius:6px;">
+      메인으로 돌아가기
+    </a>
+  </div>
+
+  <div th:replace="~{components/footer :: footer}"></div>
+
+</body>	

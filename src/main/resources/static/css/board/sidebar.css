@@ -1,0 +1,43 @@
+.board-sidebar {
+	width: 220px;
+	background-color: #fff;
+	border-radius: 10px;
+	padding: 30px 20px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	font-family: 'Pretendard', sans-serif;
+}
+
+.sidebar-section-title {
+	font-weight: bold;
+	color: #333;
+	font-size: 13px;
+	margin-bottom: 15px;
+}
+
+.sidebar-nav ul {
+	list-style: none;
+	padding-left: 0;
+}
+
+.sidebar-nav li {
+	margin-bottom: 12px;
+}
+
+.sidebar-nav a {
+	text-decoration: none;
+	color: #444;
+	font-size: 14px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	transition: 0.2s ease;
+}
+
+.sidebar-nav li.active a {
+	color: #377dff;
+	font-weight: bold;
+}
+
+.sidebar-nav a:hover {
+	color: #377dff;
+}

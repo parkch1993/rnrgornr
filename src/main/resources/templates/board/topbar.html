@@ -1,0 +1,17 @@
+
+<div th:fragment="topbar(title, subtitle, boardType)">
+
+	<link rel="stylesheet" th:href="@{/css/board/topbar.css}" />
+  <div class="board-topbar">
+    <div class="board-topbar-left">
+      <a th:href="@{/board/list(type=${boardType})}">
+        <h1 th:text="${title}">게시판 제목</h1>
+        <p class="board-subtitle" th:text="${subtitle}">부제목</p>
+      </a>
+    </div>
+
+    <div class="board-topbar-right">
+      <a th:href="@{/board/write(type=${boardType})}" class="write-button">글쓰기</a>
+    </div>
+  </div>
+</div>

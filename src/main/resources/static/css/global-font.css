@@ -1,0 +1,19 @@
+/* 1. 기본 변수 덮어쓰기 */
+:root {
+  --bs-font-sans-serif: 'IBM Plex Sans KR', system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+/* 2. data-bs-theme=light 상태에서도 덮어쓰기 (Bootstrap이 이 셀렉터로 다시 설정하니까 재정의) */
+:root[data-bs-theme=light] {
+  --bs-font-sans-serif: 'IBM Plex Sans KR', system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+/* 3. 실제 렌더링에 확실히 반영 */
+html, body {
+  font-family: 'IBM Plex Sans KR', system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif !important;
+}

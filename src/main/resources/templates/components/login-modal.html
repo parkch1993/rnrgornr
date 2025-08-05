@@ -1,0 +1,85 @@
+<!-- src/main/resources/templates/components/login-modal.html -->
+<div th:fragment="login-modal">
+	<!-- 로그인 모달용 -->
+	<link rel="stylesheet" th:href="@{/css/login/login-modal.css}" />
+    <script th:src="@{/js/login-modal.js}"></script>
+
+	<!-- 어두운 배경 -->
+	<div class="login-overlay"></div>
+
+	<!-- 모달 패널 -->
+	<div id="loginModal" class="login-modal">
+		<div class="login-content">
+			<!-- 닫기 버튼 -->
+			<span class="modal-close-btn">&times;</span>
+
+			<!-- 비로그인 상태 -->
+			<div
+				th:if="${#authentication == null or #authentication.name == 'anonymousUser'}">
+				<h3>방문해 주셔서 감사합니다</h3>
+
+				<form th:action="@{/login/process}" method="post">
+					<input type="hidden" th:name="${_csrf.parameterName}"
+						th:value="${_csrf.token}" />
+
+					<!-- 로그인 실패 메시지 -->
+					<div th:if="${param.error}">
+						<p class="text-danger mb-2">아이디 또는 비밀번호가 틀렸습니다.</p>
+					</div>
+
+					<label for="user_id">아이디</label> <input type="text" id="user_id"
+						name="user_id" placeholder="ID" required /> <label
+						for="loginPassword">패스워드</label> <input type="password"
+						id="loginPassword" name="password" placeholder="Password" required />
+
+					<div class="password-row">
+						<div></div>
+						<a th:href="@{/login/forgot-password}">비밀번호를 잊으셨나요?</a>
+					</div>
+
+					<button type="submit" class="login-button">로그인</button>
+				</form>
+
+				<p class="join-info">
+					<a th:href="@{/login/agree}" class="signup-button">회원가입</a>
+
+				</p>
+			</div>
+
+			<!-- 로그인 완료 상태 -->
+			<div
+				th:if="${#authentication != null and #authentication.name != 'anonymousUser'}">
+				<h3 style="color: #ff6f61;">
+					환영합니다, <span
+						th:text="${username != null ? username : #authentication.name}"></span>님!
+					😊
+				</h3>
+				<div class="user-info-box">
+					<p>
+						<strong>닉네임:</strong> <span th:text="${nickname}">닉네임</span>
+					</p>
+					<p>
+						<strong>이메일:</strong> <span th:text="${email}">이메일</span>
+					</p>
+
+					<div class="btn-area">
+						<a th:href="@{/login/confirm-password}" class="info-button">정보
+							수정</a> <a th:href="@{/board/my-posts}" class="info-button">내 글 목록</a>
+						<!-- 숨겨진 로그아웃 폼 -->
+						<form th:action="@{/login/logout}" method="post" id="logoutForm"
+							style="display: none;">
+							<input type="hidden" th:name="${_csrf.parameterName}"
+								th:value="${_csrf.token}" />
+						</form>
+
+						<!-- 보여지는 링크 모양 버튼 (원래 스타일 유지) -->
+						<a href="javascript:void(0);" class="logout-button"
+							onclick="document.getElementById('logoutForm').submit();">
+							로그아웃 </a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+

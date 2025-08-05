@@ -1,0 +1,31 @@
+<!-- src/main/resources/templates/components/intro.html -->
+<div th:fragment="intro">
+	<!-- (Bootstrap CSS는 navbar에서 이미 로드했다고 가정) -->
+
+	<section class="bg-white" style="padding: 240px 0 120px 0;">
+		<div class="container mx-auto" style="max-width: 1150px;">
+			<div class="row align-items-center">
+				<!-- 왼쪽 텍스트 -->
+<div class="col-md-6 mb-4 mb-md-0 mx-auto intro-text">
+  <h2 class="fw-bold mb-3">NC 계정, 국해국으로 간편하게!</h2>
+  <p class="fs-5 text-secondary mb-4">
+    국내 → 해외 → 국내 계정 변경을 <strong>빠르고 안전하게!</strong><br />
+    어려움을 겪고 계신다면, 지금 바로 문의해보세요!
+  </p>
+  <div class="mt-4">
+    <div class="d-inline-flex">
+      <a th:href="@{/inquiry}" class="btn btn-primary me-2" style="min-width: 140px;">문의하러 가기</a>
+      <a th:href="@{/reviews}" class="btn btn-success" style="min-width: 140px;">후기 확인</a>
+    </div>
+  </div>
+</div>
+
+				<!-- 오른쪽 이미지 -->
+				<div class="col-md-6 text-center">
+					<img th:src="@{/images/main.jpg}" alt="국해국 미리보기"
+						class="img-fluid rounded shadow-sm" />
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

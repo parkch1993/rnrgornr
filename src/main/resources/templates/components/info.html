@@ -1,0 +1,103 @@
+<div th:fragment="info">
+  <!-- info 섹션용 CSS -->
+  <link rel="stylesheet" th:href="@{/css/info.css}" />
+
+  <section class="info-section">
+    <!-- 왼쪽 영역 -->
+    <div class="info-left from-left">
+      <h2 class="fw-bold">국해국이란?</h2>
+      <p>
+        NC계정의 명의를 변경하는데 필요한 방법으로<br />
+        본주(1대)가 변경되기 때문에<br />
+        회수 걱정이 전혀 없는 안전한 변경 방법입니다.<br />
+      </p>
+      <img
+        th:src="@{/images/transaction.png}"
+        alt="거래"
+        style="width:100%; height:auto; border-radius:8px; display:block;"
+      />
+    </div>
+
+    <!-- 오른쪽 영역 -->
+    <div class="info-right from-right">
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" data-target="tab1" role="tab" aria-selected="true" aria-controls="tab1" id="btn-tab1">왜 해야 될까?</button>
+        <button class="tab-btn" data-target="tab2" role="tab" aria-selected="false" aria-controls="tab2" id="btn-tab2">스크립트소스</button>
+      </div>
+      <div class="tab-content" id="tab1" role="tabpanel" aria-labelledby="btn-tab1">
+        <blockquote>
+          "1대분을 믿고 포기각서까지 받았는데... 결국 회수당했습니다"
+        </blockquote>
+        <p>
+          '계정포기각서' 는 원칙적으로는 법적 효력이 "매우 제한적"이거나 없다고 보는 게 일반적입니다. 사실상 1대를 믿고 거래하는 것인데, 어느날 갑자기 비밀번호가 바뀌어있고 1대에게 연락을 차단당했다면 
+          아무런 조치를 취할 수 없고 계정에 투자한 모든 것을 날려버리는 것이죠.
+        </p>
+      </div>
+      <div class="tab-content" id="tab2" role="tabpanel" aria-labelledby="btn-tab2" style="display: none;">
+        <p><strong>스크립트 사용 예시:</strong></p>
+        <pre><code>
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card').forEach((el, i) => {
+    el.classList.add('animate-in');
+    el.style.animationDelay = `${i * 0.1}s`;
+  });
+});
+        </code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 스크롤 애니메이션 스크립트 -->
+  <script th:inline="javascript">
+    /*<![CDATA[*/
+    document.addEventListener('DOMContentLoaded', () => {
+      const leftEl = document.querySelector('.info-left');
+      const rightEl = document.querySelector('.info-right');
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      if (leftEl) observer.observe(leftEl);
+      if (rightEl) observer.observe(rightEl);
+
+      // 탭 기능
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      function activateTab(targetId, clickedBtn) {
+        tabButtons.forEach(btn => {
+          const isActive = btn === clickedBtn;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        tabContents.forEach(content => {
+          if (content.id === targetId) {
+            content.style.display = "";
+          } else {
+            content.style.display = "none";
+          }
+        });
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.target;
+          if (!target) return;
+          activateTab(target, btn);
+        });
+      });
+
+      // 초기 활성화
+      const initial = document.querySelector(".tab-btn.active");
+      if (initial) {
+        activateTab(initial.dataset.target, initial);
+      }
+    });
+    /*]]>*/
+  </script>
+</div>

@@ -1,0 +1,26 @@
+<!-- src/main/resources/templates/index.html -->
+<!DOCTYPE html>
+  <head th:replace="~{components/head :: head}"></head>
+  <body>
+    
+    <!-- Navbar -->
+    <div th:replace="~{components/navbar :: navbar}"></div>
+    
+    <!-- Intro Section -->
+    <div th:replace="~{components/intro :: intro}"></div>
+    
+    <!-- Cards Section -->
+    <link th:href="@{/css/cards.css}" rel="stylesheet" />
+    <div th:replace="~{components/cards :: cards}"></div>
+    
+    <!-- Info Section -->
+    <div th:replace="~{components/info :: info}"></div>
+    
+    <!-- Footer -->
+    <div th:replace="~{components/footer :: footer}"></div>
+    
+    <!-- Scripts -->
+    <script th:src="@{/js/navbarScroll.js}"></script>
+    <script th:src="@{/js/cards.js}"></script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<head th:replace="~{components/head :: head}">
+</head>
+
+<body>
+  <link rel="stylesheet" th:href="@{/css/board/write.css}" />
+  <div th:replace="~{components/navbar :: navbar}"></div>
+
+  <!-- topbar -->
+  <div th:replace="~{board/topbar :: topbar(title=${boardTitle}, subtitle=${boardSubtitle}, boardType=${boardType})}"></div>
+  
+  
+  <div class="board-container">
+		<div th:replace="~{board/sidebar :: sidebar(boardType=${boardType})}"></div>
+
+
+      <!-- 메인 콘텐츠 -->
+		<section class="board-content">
+        <div class="write-container mt-3">
+          <h2 th:text="${boardTitle} + ' 글쓰기'">글쓰기</h2>
+
+<form th:action="@{/board/write-process}" method="post" enctype="multipart/form-data">
+  <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+  <input type="hidden" name="board_type" th:value="${boardType}" />
+
+  <div th:if="${isGuest}">
+    <div class="mb-3">
+      <label class="form-label">닉네임</label>
+      <input type="text" name="guest_name" class="form-control" placeholder="닉네임" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">비밀번호</label>
+      <input type="password" name="guest_password" class="form-control" placeholder="비밀번호" required />
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">제목</label>
+    <input type="text" name="title" class="form-control" placeholder="제목" required />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">내용</label>
+    <textarea name="content" id="editor" rows="15"></textarea>
+  </div>
+  <div>isGuest = <span th:text="${isGuest}">?</span></div>
+<div>currentUserId = <span th:text="${currentUserId}">?</span></div>
+
+            <div class="mb-3 write-files">
+              <label class="form-label">파일 첨부</label>
+              <input type="file" name="file1" class="form-control mb-2" />
+              <input type="file" name="file2" class="form-control" />
+            </div>
+
+            <div class="write-buttons mt-4 d-flex gap-2">
+              <button type="button" class="btn btn-secondary" onclick="history.back()">취소</button>
+              <button type="submit" class="btn btn-primary">작성 완료</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div> 
+    </section>
+  </div> 
+
+  <!-- CKEditor 5 -->
+  <script src="https://cdn.ckeditor.com/ckeditor5/41.0.0/classic/ckeditor.js"></script>
+  <script th:inline="javascript">
+    /*<![CDATA[*/
+    ClassicEditor
+      .create(document.querySelector('#editor'), {
+        toolbar: [
+          'heading', '|',
+          'bold', 'italic', 'link', '|',
+          'imageUpload', 'undo', 'redo'
+        ],
+        ckfinder: {
+          uploadUrl: /*[[ @{/upload-image} ]]*/ '/upload-image'
+        },
+        image: {
+          toolbar: ['imageTextAlternative', 'imageStyle:inline', 'imageStyle:block', 'imageStyle:side']
+        }
+      })
+      .then(editor => {
+        console.log('✅ CKEditor loaded');
+      })
+      .catch(error => {
+        console.error('❌ CKEditor failed:', error);
+      });
+    /*]]>*/
+  </script>
+
+
+</body>

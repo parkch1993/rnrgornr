@@ -1,0 +1,26 @@
+<!-- src/main/resources/templates/board/fragments/sidebar.html -->
+<aside th:fragment="sidebar(boardType)" class="board-sidebar">
+
+	<link rel="stylesheet" th:href="@{/css/board/sidebar.css}" />
+  <nav class="sidebar-nav">
+    <p class="sidebar-section-title">커뮤니티</p>
+    <ul>
+      <li th:classappend="${boardType == 'free'} ? ' active'">
+        <a th:href="@{/board/list(type='free')}">자유게시판</a>
+      </li>
+      <li th:classappend="${boardType == 'review'} ? ' active'">
+        <a th:href="@{/board/list(type='review')}">후기</a>
+      </li>
+    </ul>
+
+    <p class="sidebar-section-title">Contact</p>
+    <ul>
+      <li th:classappend="${boardType == 'qna'} ? ' active'">
+        <a th:href="@{/board/list(type='qna')}">문의하기</a>
+      </li>
+      <li th:classappend="${boardType == 'schedule'} ? ' active'">
+        <a th:href="@{/board/list(type='schedule')}">일정 확인</a>
+      </li>
+    </ul>
+  </nav>
+</aside>

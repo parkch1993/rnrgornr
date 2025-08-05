@@ -1,0 +1,59 @@
+.board-write-container {
+  max-width: 800px;
+  margin: 140px auto 60px; /* 네비바 피해서 여백 확보 */
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.board-write-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.board-write-form .form-group {
+  margin-bottom: 20px;
+}
+
+.board-write-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.board-write-form input,
+.board-write-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.submit-btn,
+.cancel-btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+}
+
+.submit-btn {
+  background-color: #377dff;
+}
+
+.cancel-btn {
+  background-color: #adb5bd;
+}

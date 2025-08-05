@@ -1,0 +1,207 @@
+<head th:replace="~{components/head :: head}"></head>
+<body>
+  <link rel="stylesheet" th:href="@{/css/login/register-info.css}" />
+  <div th:replace="~{components/navbar :: navbar}"></div>
+
+  <div class="container my-5">	
+    <h3 class="mb-4">사이트 이용정보 입력</h3>
+
+    <form th:action="@{/login/register-info}"
+          th:object="${registerInfo}"
+          method="post"
+          id="registerForm"
+          novalidate>
+
+      <!-- CSRF 토큰 삽입 (명시적 fragment 이름) -->
+      <div th:insert="~{fragments/csrf-hidden :: csrfInput(param1=${val1})}"></div>
+
+
+      <!-- 약관 동의 값 유지용: DTO 필드에 바인딩 -->
+<input type="hidden" th:field="*{agreeTerms}" />
+<input type="hidden" th:field="*{agreePrivacy}" />
+
+
+      <!-- validation 에러 표시 (약관 동의 관련) -->
+      <div class="mb-3">
+        <div th:if="${#fields.hasErrors('agreeTerms')}">
+          <p class="text-danger" th:errors="*{agreeTerms}"></p>
+        </div>
+        <div th:if="${#fields.hasErrors('agreePrivacy')}">
+          <p class="text-danger" th:errors="*{agreePrivacy}"></p>
+        </div>
+      </div>
+
+      <!-- 아이디 -->
+      <div class="mb-3">
+        <label for="userId" class="form-label">아이디</label>
+        <input type="text"
+               th:field="*{user_id}"
+               id="userId"
+               class="form-control"
+               th:classappend="${#fields.hasErrors('user_id')} ? ' is-invalid' : ''"
+               maxlength="15" />
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('user_id')}" th:errors="*{user_id}"></div>
+        <div class="invalid-feedback" id="userIdError" style="display:none;"></div>
+      </div>
+
+      <!-- 비밀번호 & 확인 -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="password" class="form-label">비밀번호</label>
+          <input type="password"
+                 th:field="*{password}"
+                 id="password"
+                 class="form-control"
+                 th:classappend="${#fields.hasErrors('password')} ? ' is-invalid' : ''"
+                 maxlength="20" />
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+          <div class="invalid-feedback" id="passwordFormatError" style="display:none;">
+            영문+숫자 포함 4자 이상이어야 합니다.
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="passwordConfirm" class="form-label">비밀번호 확인</label>
+          <input type="password"
+                 th:field="*{passwordConfirm}"
+                 id="passwordConfirm"
+                 class="form-control"
+                 th:classappend="${#fields.hasErrors('passwordConfirm')} ? ' is-invalid' : ''"
+                 maxlength="20" />
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('passwordConfirm')}" th:errors="*{passwordConfirm}"></div>
+          <div class="invalid-feedback" id="passwordMatchError" style="display:none;">
+            비밀번호와 일치해야 합니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 이름 -->
+      <div class="mb-3">
+        <label for="name" class="form-label">이름</label>
+        <input type="text"
+               th:field="*{name}"
+               id="name"
+               class="form-control"
+               th:classappend="${#fields.hasErrors('name')} ? ' is-invalid' : ''"
+               maxlength="10" />
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        <div class="invalid-feedback" id="nameError" style="display:none;">이름을 입력해 주세요.</div>
+      </div>
+
+      <!-- 닉네임 -->
+      <div class="mb-3">
+        <label for="nickname" class="form-label">닉네임</label>
+        <input type="text"
+               th:field="*{nickname}"
+               id="nickname"
+               class="form-control"
+               th:classappend="${#fields.hasErrors('nickname')} ? ' is-invalid' : ''"
+               maxlength="20" />
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('nickname')}" th:errors="*{nickname}"></div>
+        <div class="invalid-feedback" id="nicknameError" style="display:none;">
+          닉네임은 1~10자, 한글/영문/숫자만 사용 가능합니다.
+        </div>
+      </div>
+
+      <!-- 이메일 -->
+      <div class="mb-3">
+        <label for="email" class="form-label">이메일</label>
+        <input type="email"
+               th:field="*{email}"
+               id="email"
+               class="form-control"
+               th:classappend="${#fields.hasErrors('email')} ? ' is-invalid' : ''"
+               maxlength="40" />
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        <div class="invalid-feedback" id="emailError" style="display:none;">유효한 이메일 주소를 입력해 주세요.</div>
+      </div>
+
+      <!-- 휴대폰 번호 -->
+      <div class="mb-3">
+        <label for="phone" class="form-label">휴대폰 번호</label>
+        <input type="text"
+               th:field="*{phone}"
+               id="phone"
+               class="form-control"
+               th:classappend="${#fields.hasErrors('phone')} ? ' is-invalid' : ''"
+               maxlength="20" />
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+        <div class="invalid-feedback" id="phoneErrorEmpty" style="display:none;">휴대폰 번호를 입력해 주세요.</div>
+        <div class="invalid-feedback" id="phoneErrorFormat" style="display:none;">유효한 휴대폰 번호 형식이 아닙니다.</div>
+      </div>
+
+      <!-- 주소 -->
+      <div class="mb-3">
+        <label for="address" class="form-label">주소</label>
+        <input type="text"
+               th:field="*{address}"
+               id="address"
+               class="form-control"
+               th:classappend="${#fields.hasErrors('address')} ? ' is-invalid' : ''"
+               maxlength="50" />
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+        <div class="invalid-feedback" id="addressError" style="display:none;">주소를 입력해 주세요.</div>
+      </div>
+
+      <!-- 유입경로 -->
+      <div class="mb-3">
+        <label for="referral" class="form-label">유입경로</label>
+        <select th:field="*{referral_path}"
+                id="referral"
+                class="form-select"
+                th:classappend="${#fields.hasErrors('referral_path')} ? ' is-invalid' : ''">
+          <option value="" disabled>선택</option>
+          <option value="지인추천">지인추천</option>
+          <option value="디스코드">디스코드</option>
+          <option value="카카오톡">카카오톡</option>
+          <option value="직접입력">직접입력</option>
+        </select>
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('referral_path')}" th:errors="*{referral_path}"></div>
+        <div class="invalid-feedback" id="referralError" style="display:none;">유입경로를 선택해 주세요.</div>
+      </div>
+
+      <!-- 직접입력일 때 -->
+      <div class="mb-3" id="referralCustomWrapper"
+           th:style="${registerInfo.referral_path == '직접입력'} ? '' : 'display:none;'">
+        <label for="referralCustom" class="form-label">유입경로 직접입력</label>
+        <input type="text"
+               th:field="*{referral_custom}"
+               id="referralCustom"
+               class="form-control"
+               th:classappend="${#fields.hasErrors('referral_custom')} ? ' is-invalid' : ''" />
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('referral_custom')}" th:errors="*{referral_custom}"></div>
+        <div class="invalid-feedback" id="referralCustomError" style="display:none;">유입경로를 직접 입력해 주세요.</div>
+      </div>
+
+      <!-- 수신 체크박스 -->
+      <div class="form-check mb-2">
+        <input class="form-check-input"
+               th:field="*{receive_email_update}"
+               type="checkbox"
+               id="receiveEmail" />
+        <label class="form-check-label" for="receiveEmail">
+          업데이트 내용을 메일로 수신하겠습니다
+        </label>
+      </div>
+      <div class="form-check mb-4">
+        <input class="form-check-input"
+               th:field="*{receive_sms_update}"
+               type="checkbox"
+               id="receiveSms" />
+        <label class="form-check-label" for="receiveSms">
+          문자메시지를 받겠습니다
+        </label>
+      </div>
+
+      <!-- 제출 버튼 -->
+      <button type="submit"
+              class="btn btn-primary w-100 mt-3"
+              id="registerBtn" disabled>
+        회원가입
+      </button>
+    </form>
+  </div>
+
+  <script th:src="@{/js/register-info.js}"></script>
+  <div th:replace="~{components/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* 전체 정보 섹션 레이아웃 */
+.info-section {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 20px;
+  flex-wrap: wrap;
+}
+
+/* 왼쪽 텍스트 영역 */
+.info-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.info-left h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.info-left p {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 오른쪽 박스 */
+.info-right {
+  flex: 1;
+  min-width: 300px;
+  background-color: #112244;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 탭 버튼 영역 */
+.tab-buttons {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #1c2b4a;
+  color: #ccc;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tab-btn.active {
+  background-color: #2b3d66;
+  color: #fff;
+}
+
+/* 탭 콘텐츠 */
+.tab-content {
+  background-color: #1c2b4a;
+  padding: 15px;
+  border-radius: 0 0 8px 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 인용문 */
+blockquote {
+  border-left: 3px solid #66aaff;
+  padding-left: 12px;
+  margin: 10px 0;
+  color: #aad;
+  font-style: italic;
+}
+
+/* 코드 박스 */
+pre {
+  background: #0f1c3a;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+
+/* 등장 애니메이션 */
+.from-left {
+  opacity: 0;
+  transform: translateX(-60px); /* 시작 위치 왼쪽으로 이동 */
+}
+
+.from-right {
+  opacity: 0;
+  transform: translateX(60px); /* 시작 위치 오른쪽으로 이동 */
+}
+
+
+.from-left.animate {
+  animation: slideFromLeft 0.6s ease-out forwards;
+}
+
+.from-right.animate {
+  animation: slideFromRight 0.6s ease-out forwards;
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
